@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+## [1.8.5](https://github.com/rokucommunity/brighterscript-formatter/compare/1.8.4...v1.8.5) - 2026-12-11
+### Changed
+ - Security enhancements ([#170](https://github.com/rokucommunity/brighterscript-formatter/pull/170), [#172](https://github.com/rokucommunity/brighterscript-formatter/pull/172))
+ - upgrade to [brighterscript@0.73.9](https://github.com/rokucommunity/brighterscript/blob/v0.73.9/CHANGELOG.md#0739---2026-12-11). Notable changes since 0.73.6:
+     - Security enhancements ([#1951](https://github.com/rokucommunity/brighterscript/pull/1951), [#1955](https://github.com/rokucommunity/brighterscript/pull/1955), [#1974](https://github.com/rokucommunity/brighterscript/pull/1974), [#2014](https://github.com/rokucommunity/brighterscript/pull/2014))
+
+
+
 ## [1.8.4](https://github.com/rokucommunity/brighterscript-formatter/compare/1.8.3...v1.8.4) - 2026-10-09
 ### Changed
  - Format `...` (spread/rest) token ([#168](https://github.com/rokucommunity/brighterscript-formatter/pull/168))
