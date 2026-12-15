@@ -6,6 +6,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 
+## [1.8.6](https://github.com/rokucommunity/brighterscript-formatter/compare/1.8.5...v1.8.6) - 2026-12-15
+### Changed
+ - upgrade to [brighterscript@0.73.10](https://github.com/rokucommunity/brighterscript/blob/v0.73.10/CHANGELOG.md#07310---2026-12-15). Notable changes since 0.73.9:
+     - Log worker thread errors instead of crashing the host process ([#2021](https://github.com/rokucommunity/brighterscript/pull/2021))
+
+
+
 ## [1.8.5](https://github.com/rokucommunity/brighterscript-formatter/compare/1.8.4...v1.8.5) - 2026-12-11
 ### Changed
  - Security enhancements ([#170](https://github.com/rokucommunity/brighterscript-formatter/pull/170), [#172](https://github.com/rokucommunity/brighterscript-formatter/pull/172))
