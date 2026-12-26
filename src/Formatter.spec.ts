@@ -341,6 +341,45 @@ describe('Formatter', () => {
            `);
         });
 
+        it('preserves loop indentation after colon-separated if blocks', () => {
+            const expected = undent`
+                sub main()
+                    for each x in items
+                        if x = 1: y = 2: z = 3: end if
+                        if x = 2 then: y = 4: end if
+                        print y
+                    next
+                    print "done"
+                end sub
+            `;
+            const input = expected.replace(/^ +/gm, '');
+            const formatted = formatter.format(input);
+            expect(formatted).to.equal(expected);
+            expect(formatter.format(formatted)).to.equal(formatted);
+        });
+
+        it('keeps an outer if open when only the nested if ends on the same line', () => {
+            formatEqualTrim(`
+                sub main()
+                    if ready then: if enabled: print "enabled": end if
+                        print "ready"
+                    end if
+                    print "done"
+                end sub
+            `);
+        });
+
+        it('continues indenting statements after a same-line else if chain', () => {
+            formatEqualTrim(`
+                sub main()
+                    if x = 1 then: y = 2: else if x = 3: y = 4: else: y = 0: end if: values = [
+                        y
+                    ]
+                    print values
+                end sub
+            `);
+        });
+
         it('handles array in ternary properly', () => {
             formatEqualTrim(`
                 sub main()
