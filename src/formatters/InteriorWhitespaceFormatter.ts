@@ -121,15 +121,8 @@ export class InteriorWhitespaceFormatter {
 
             //pad any of these token types with a space to the right
             if (addRight.includes(token.kind)) {
-                //special case: we want the negative sign to be directly beside a numeric, in certain cases.
-                //we can't handle every case, but we can get close
-                if (this.looksLikeNegativeNumericLiteral(tokens, i)) {
-                    //throw out the space to the right of the minus symbol if present
-                    if (i + 1 < tokens.length && tokens[i + 1].kind === TokenKind.Whitespace) {
-                        this.removeWhitespace(tokens, i + 1);
-                    }
-                    //ensure a space token to the right, only if we have more tokens to the right available
-                } else if (this.looksLikeNegativeVariable(tokens, i)) {
+                //keep a unary minus next to its operand
+                if (this.looksLikeNegativeNumericLiteral(tokens, i) || this.looksLikeNegatedVariableOrGroup(tokens, i)) {
                     //throw out the space to the right of the minus symbol if present
                     if (i + 1 < tokens.length && tokens[i + 1].kind === TokenKind.Whitespace) {
                         this.removeWhitespace(tokens, i + 1);
@@ -376,17 +369,16 @@ export class InteriorWhitespaceFormatter {
     }
 
     /**
-     * Determine if the current token appears to be the negative sign for a variable identifier token
+     * Determine if a minus sign negates an identifier or a parenthesized expression.
      */
-    private looksLikeNegativeVariable(tokens: Token[], index: number) {
+    private looksLikeNegatedVariableOrGroup(tokens: Token[], index: number) {
         let thisToken = tokens[index];
         if (thisToken.kind === TokenKind.Minus) {
             let nextToken = util.getNextNonWhitespaceToken(tokens, index);
             let previousToken = util.getPreviousNonWhitespaceToken(tokens, index);
             if (
                 nextToken &&
-                //next non-Whitespace token is an identifier
-                nextToken.kind === TokenKind.Identifier &&
+                (nextToken.kind === TokenKind.Identifier || nextToken.kind === TokenKind.LeftParen) &&
                 previousToken &&
                 TokensBeforeNegativeNumericLiteral.includes(previousToken.kind)
             ) {

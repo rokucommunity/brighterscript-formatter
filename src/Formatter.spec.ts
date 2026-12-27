@@ -776,6 +776,18 @@ describe('Formatter', () => {
             expect(formatter.format(`for i = -     buffer    to    buffer   step  -  stepVal`)).to.equal(`for i = -buffer to buffer step -stepVal`);
         });
 
+        it('keeps unary minus next to a parenthesized expression', () => {
+            formatEqual(`z = -(x + y)`);
+            formatEqual(`z=-  (x+y)`, `z = -(x + y)`);
+            formatEqual(`call(-(x+y))`, `call(-(x + y))`);
+            formatEqual(`z=a- -(x+y)`, `z = a - -(x + y)`);
+        });
+
+        it('keeps spaces around subtraction before parentheses', () => {
+            formatEqual(`z=a-(x+y)`, `z = a - (x + y)`);
+            formatEqual(`z=(a+b)-(x+y)`, `z = (a + b) - (x + y)`);
+        });
+
         it('works for special cases', () => {
             let program = `
 sub main()
