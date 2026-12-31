@@ -806,8 +806,20 @@ end sub`;
         it('formats exactly 1 space between logical operators', () => {
             formatEqual(
                 `if(true  or  false  and  1=1  and  2>1)`,
-                `if(true or false and 1 = 1 and 2 > 1)`
+                `if (true or false and 1 = 1 and 2 > 1)`
             );
+        });
+
+        it('separates if and else if from parenthesized conditions', () => {
+            const input = 'if(true) then\nelse if(false) then\nend if';
+            const expected = 'if (true) then\nelse if (false) then\nend if';
+            formatEqual(input, expected);
+            formatEqual(expected);
+            formatEqual(input, input, { formatInteriorWhitespace: false });
+        });
+
+        it('keeps method calls adjacent to their parentheses inside an if statement', () => {
+            formatEqual('if(obj.if(true)) then obj?.if(false)', 'if (obj.if(true)) then obj?.if(false)');
         });
 
         it('removes space between function name and opening curly brace', () => {
