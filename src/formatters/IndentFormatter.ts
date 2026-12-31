@@ -117,18 +117,17 @@ export class IndentFormatter {
                     continue;
                 }
 
-                //skip indent for single-line if statements
-                let ifStatement = ifStatements.get(token);
+                const ifStatement = ifStatements.get(token);
                 const endIfToken = this.getEndIfToken(ifStatement);
-                if (
-                    ifStatement &&
-                    (
-                        //does not have an end if
-                        !endIfToken ||
-                        //end if is on same line as if
-                        ifStatement.tokens.if.range.end.line === endIfToken.range.end.line
-                    )
-                ) {
+                if (endIfToken) {
+                    // A colon-separated block on one line contributes no indent or outdent.
+                    // Resume after its matching end if so later statements can still indent.
+                    const endIfIndex = lineTokens.indexOf(endIfToken, i + 1);
+                    if (endIfIndex !== -1) {
+                        i = endIfIndex;
+                        continue;
+                    }
+                } else if (ifStatement) {
                     //if there's an `else`, skip past it since it'll cause de-indent otherwise
                     if (ifStatement.tokens.else) {
                         i = tokens.indexOf(ifStatement.tokens.else);
