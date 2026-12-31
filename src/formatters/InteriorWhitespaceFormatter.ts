@@ -120,7 +120,7 @@ export class InteriorWhitespaceFormatter {
             }
 
             //pad any of these token types with a space to the right
-            if (addRight.includes(token.kind)) {
+            if (addRight.includes(token.kind) || (token.kind === TokenKind.If && nextTokenType === TokenKind.LeftParen)) {
                 //special case: we want the negative sign to be directly beside a numeric, in certain cases.
                 //we can't handle every case, but we can get close
                 if (this.looksLikeNegativeNumericLiteral(tokens, i)) {
